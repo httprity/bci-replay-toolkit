@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bcireplay"
+version = "0.1.0"
+description = "Unofficial replay and reproducibility tools for the trial tables of the Wang et al. (2026) joint-learning MI-BCI dataset"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Samprity Haque" }]
+license = { file = "LICENSE" }
+dependencies = ["numpy", "h5py", "matplotlib"]
+keywords = ["brain-computer interface", "EEG", "motor imagery", "reproducibility", "regression to the mean"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
