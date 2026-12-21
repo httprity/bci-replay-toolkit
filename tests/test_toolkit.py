@@ -96,6 +96,44 @@ class TestReplay(Tmp):
         self.assertTrue(np.isnan(rep[0])); self.assertEqual(nwin[0], 0)
 
 
+class TestUpDownCodes(Tmp):
+    """Regression tests for 0.1.1: codes 3 (up) and 4 (down) were scored as wrong."""
+    def _run(self, n_targets=4, **kw):
+        acc = write_synthetic_run(self.p / "r.mat", seed=6, n_targets=n_targets, **kw)
+        return acc, br.load_run(self.p / "r.mat")
+
+    def test_default_map_is_code_minus_one(self):
+        self.assertEqual(br.replay.DEFAULT_MAP, {1: 0, 2: 1, 3: 2, 4: 3})
+
+    def test_four_targets_replay_exactly(self):
+        acc, run = self._run()
+        tg = run.arrays["trialTargetClass"][:, 0]
+        self.assertEqual(set(tg), {0.0, 1.0, 2.0, 3.0})
+        np.testing.assert_allclose(br.replay_accuracy(run)[0], acc)
+        rpt = br.fidelity_report(run)
+        self.assertEqual(rpt["best_mapping"], "1->0,2->1")
+        self.assertEqual(rpt["mappings"]["1->0,2->1"]["frac_within_tol"], 1.0)
+
+    def test_old_map_scored_up_down_as_zero(self):
+        acc, run = self._run()
+        old = br.replay_accuracy(run, label_map={1: 0, 2: 1})[0]
+        ud = run.arrays["trialTargetClass"][:, 0] >= 2
+        self.assertTrue((old[ud] == 0).all()); self.assertTrue((acc[ud] > 0).all())
+        np.testing.assert_allclose(old[~ud], acc[~ud])
+
+    def test_left_right_unchanged(self):
+        acc, run = self._run(n_targets=2)
+        new = br.replay_accuracy(run)[0]
+        np.testing.assert_array_equal(new, br.replay_accuracy(run, label_map={1: 0, 2: 1})[0])
+        np.testing.assert_allclose(new, acc)
+
+    def test_figure_uses_the_same_map(self):
+        acc, run = self._run(targets=[2, 3] * 15)
+        fig = viz.plot_trial(run, 0)
+        ends = [ln.get_ydata()[-1] for ax in fig.axes for ln in ax.lines if len(ln.get_ydata()) == 100]
+        self.assertTrue(any(abs(e - acc[0]) < 1e-9 for e in ends), ends)
+
+
 class TestPolicy(unittest.TestCase):
     def test_tie_rule(self):
         np.testing.assert_array_equal(br.assign([0.69, 0.70, 0.71]), ["NEW", "COPY", "COPY"])

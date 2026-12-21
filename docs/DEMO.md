@@ -22,7 +22,7 @@ SYNTHETIC naive gains with zero true effect: {'COPY': -0.1425767790262172, 'NEW'
 ```
 What each line shows:
 1. **The loader recovered all 15 columns of a MATLAB `table`**, including text columns, from a v7.3 file. MATLAB hides tables inside an undocumented object store; most Python readers return nothing for them.
-2. **Replay works on the synthetic file.** Recomputing accuracy from its stored 40 ms decoder decisions reproduces its stored per-trial accuracy, and the report identifies which decision code means which target. Not yet checked on recorded human data (see [VALIDATION.md](VALIDATION.md)).
+2. **Replay works on the synthetic file.** Recomputing accuracy from its stored 40 ms decoder decisions reproduces its stored per-trial accuracy, and the report identifies which decision code means which target. For recorded data, see [VALIDATION.md](VALIDATION.md).
 3. **The mechanism works and the obvious analysis fails.** With an intervention that does **nothing**, the naive first-versus-second-trial comparison still credits NEW pairs with about +9 points and debits COPY pairs by about 14. That is regression to the mean.
 
 ## 3. Look at the figures (about 2 minutes)

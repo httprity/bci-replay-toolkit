@@ -8,6 +8,6 @@ from .loader import RunData, load_run
 from .replay import replay_accuracy, fidelity_report, cursor_path, window_decisions
 from .policy import assign, simulate_policy, naive_pair_gains, SYNTHETIC_LABEL
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["RunData", "load_run", "replay_accuracy", "fidelity_report", "cursor_path",
            "window_decisions", "assign", "simulate_policy", "naive_pair_gains", "SYNTHETIC_LABEL"]

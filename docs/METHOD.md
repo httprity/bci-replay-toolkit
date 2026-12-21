@@ -9,7 +9,7 @@ In the joint-learning group of Wang et al. (2026), participants controlled a cur
 The paper does not say what happens at exactly 70%. The toolkit leaves that as a parameter (`tie="copy"` or `tie="new"`).
 
 ## Online accuracy, replayed
-Each released trial stores the decoder's decision every 40 ms (`trialFeedbackLabel`: 0 = no decision yet, 1 or 2 = class) and the target (`trialTargetClass`: 0 or 1). `replay_accuracy` counts the share of decisions that matched the target. `fidelity_report` compares that with the stored `online_acc`, under both possible code mappings, within one decision window.
+Each released trial stores the decoder's decision every 40 ms (`trialFeedbackLabel`: 0 = no decision yet, 1 to 4 = class) and the target (`trialTargetClass`: 0 left, 1 right, 2 up, 3 down; decision code = target + 1). `replay_accuracy` counts the share of decisions that matched the target. `fidelity_report` compares that with the stored `online_acc`, under both possible code mappings, within one decision window.
 
 ![Replay of one synthetic trial](img/trial_replay.png)
 

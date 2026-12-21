@@ -43,12 +43,12 @@ br.fidelity_report(run)                     # replayed vs stored accuracy
 ## Documentation
 - [docs/DEMO.md](docs/DEMO.md): five-minute technical demonstration.
 - [docs/METHOD.md](docs/METHOD.md): the mechanism, replay and regression to the mean.
-- [docs/VALIDATION.md](docs/VALIDATION.md): **what has and has not been validated.** Nothing has been tested on recorded human values.
+- [docs/VALIDATION.md](docs/VALIDATION.md): **what has and has not been validated.** Replay is not exact for every run; check `fidelity_report` first.
 - [docs/RESEARCH_BRIEF.md](docs/RESEARCH_BRIEF.md): one-page research brief.
 
 ## Assumptions to check before real use
 - **Table and string decoding** relies on the undocumented MCOS layout. It raises an error, or lists fields as undecoded, rather than guessing.
-- **Decision codes and update step.** Codes 1/2 (0 = no decision) and the 40 ms step were inferred from one file. `fidelity_report` checks the code mapping.
+- **Decision codes and update step.** Code c means target c - 1 (1 left, 2 right, 3 up, 4 down; 0 = no decision), as in the authors' released code. Version 0.1.0 lacked up/down. `fidelity_report` checks the mapping.
 - **A fidelity match** shows internal consistency, not what the live system computed.
 - **Pairing labels are not released.** The policy demo uses the published description.
 

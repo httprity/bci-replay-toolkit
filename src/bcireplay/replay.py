@@ -2,15 +2,21 @@
 
 In the released files, ``trialFeedbackLabel`` holds the online decoder decision at
 every sample, updated every 40 samples (40 ms at 1000 Hz); 0 means no decision yet.
-``trialTargetClass`` holds the target (0/1). The mapping from decision codes (1/2)
-to target codes (0/1) is not documented, so it is a parameter, and
-:func:`fidelity_report` checks both mappings against the stored ``online_acc``.
+``trialTargetClass`` holds the target: 0 left, 1 right, 2 up, 3 down (dataset README).
+The released online code writes ``predicted class + 1``, so decision code c means target
+c - 1. The mapping stays a parameter, and :func:`fidelity_report` checks it, and a
+left/right- and up/down-swapped alternative, against the stored ``online_acc``.
+
+Known limit: in runs that mix left/right and up/down trials, the stored score sometimes
+counts a decision on the *other* axis as correct. The released codes do not say when, so
+those runs cannot be replayed exactly (see docs/VALIDATION.md).
 """
 from __future__ import annotations
 
 import numpy as np
 
-DEFAULT_MAP = {1: 0, 2: 1}
+DEFAULT_MAP = {1: 0, 2: 1, 3: 2, 4: 3}   # left, right, up, down
+SWAPPED_MAP = {1: 1, 2: 0, 3: 3, 4: 2}
 
 
 def window_decisions(row, step: int = 40) -> np.ndarray:
@@ -45,13 +51,15 @@ def replay_accuracy(run, step: int = 40, label_map: dict | None = None):
 def fidelity_report(run, step: int = 40, tol: float | None = None) -> dict:
     """Compare replayed accuracy with the stored ``online_acc`` under both code mappings.
 
+    The keys name the left/right part of each mapping; both also cover up/down (codes 3, 4).
+
     ``tol`` defaults to one window (1 / median window count). This is the check the
     analysis plan calls gate G3. It says whether the stored value is internally
     consistent with the stored decisions, not whether it equals what ran live.
     """
     stored = run.column("online_acc")
     out = {}
-    for name, m in (("1->0,2->1", {1: 0, 2: 1}), ("1->1,2->0", {1: 1, 2: 0})):
+    for name, m in (("1->0,2->1", DEFAULT_MAP), ("1->1,2->0", SWAPPED_MAP)):
         acc, nwin = replay_accuracy(run, step, m)
         t = tol
         if t is None:
@@ -68,7 +76,9 @@ def fidelity_report(run, step: int = 40, tol: float | None = None) -> dict:
 def cursor_path(move_right_row, feedback_row=None, step: int = 40) -> np.ndarray:
     """Reconstruct a 1-D cursor path in unit steps from the recorded direction flags.
 
-    +1 for a rightward window (flag 1), -1 otherwise. If ``feedback_row`` is given,
+    +1 for a window with flag 1, -1 otherwise. Despite the field's name, in the released
+    runs flag 1 matched "moved toward the target" for every target direction, so read the
+    path as progress toward the target, not as screen position. If ``feedback_row`` is given,
     only windows with a decision are counted. Step size is in arbitrary units because
     the cursor gain is not released.
     """

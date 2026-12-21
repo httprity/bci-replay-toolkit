@@ -7,7 +7,7 @@ import matplotlib
 import numpy as np
 
 from .policy import SYNTHETIC_LABEL
-from .replay import cursor_path, window_decisions
+from .replay import DEFAULT_MAP, cursor_path, window_decisions
 
 INK, MUTED, GRID = "#1f2328", "#6e7781", "#d0d7de"
 BLUE, ORANGE = "#2f6fb0", "#c4661f"
@@ -30,7 +30,7 @@ def _style(ax):
 def plot_trial(run, i: int, step: int = 40, threshold: float = 0.70, label_map=None):
     """Recorded decoder decisions, running accuracy and reconstructed cursor for trial i."""
     plt = _plt()
-    label_map = {1: 0, 2: 1} if label_map is None else label_map
+    label_map = DEFAULT_MAP if label_map is None else label_map
     fb = run.arrays["trialFeedbackLabel"][i]; tg = run.arrays["trialTargetClass"][i]
     dec = window_decisions(fb, step)
     target = float(np.round(np.median(tg)))

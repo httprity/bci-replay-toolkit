@@ -92,20 +92,23 @@ def write_run_file(path, arrays: dict, columns: dict | None, meta_str: dict, met
             mc.attrs["MATLAB_class"] = np.bytes_(b"FileWrapper__")
 
 
-def make_run_arrays(seed=0, n_trials=30, n_samples=5000, step=40, lead_windows=25, p_correct=None, targets=None):
-    """Simulated targets, decisions and direction flags. Returns (target, feedback, move, acc)."""
+def make_run_arrays(seed=0, n_trials=30, n_samples=5000, step=40, lead_windows=25, p_correct=None, targets=None, n_targets=2):
+    """Simulated targets, decisions and direction flags. Returns (target, feedback, move, acc).
+
+    ``n_targets=4`` adds up (2) and down (3); a wrong decision is then any other target."""
     rng = np.random.default_rng(seed)
     nwin = n_samples // step
     p = rng.uniform(0.3, 0.95, n_trials) if p_correct is None else np.asarray(p_correct, float)
-    tgt = rng.integers(0, 2, n_trials) if targets is None else np.asarray(targets, int)
+    tgt = rng.integers(0, n_targets, n_trials) if targets is None else np.asarray(targets, int)
     target = np.repeat(tgt[:, None], n_samples, axis=1).astype(float)
     feedback = np.zeros((n_trials, n_samples)); move = np.zeros((n_trials, n_samples))
     acc = np.zeros(n_trials)
     for i in range(n_trials):
         correct = rng.random(nwin - lead_windows) < p[i]
-        cls = np.where(correct, tgt[i], 1 - tgt[i])
+        wrong = 1 - tgt[i] if n_targets == 2 else (tgt[i] + rng.integers(1, n_targets, correct.size)) % n_targets
+        cls = np.where(correct, tgt[i], wrong)
         feedback[i] = np.repeat(np.concatenate([np.zeros(lead_windows), cls + 1]), step)[:n_samples]
-        move[i] = np.repeat(np.concatenate([np.zeros(lead_windows), cls]), step)[:n_samples]
+        move[i] = np.repeat(np.concatenate([np.zeros(lead_windows), cls if n_targets == 2 else correct]), step)[:n_samples]
         acc[i] = correct.mean()
     return target, feedback, move, acc
 
