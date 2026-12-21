@@ -7,7 +7,7 @@
 | Ambiguous or damaged layouts | Tests confirm the loader raises an error, or lists the field as undecoded, instead of guessing |
 | Replay of recorded decoder output | On synthetic files, replayed accuracy equals the stored accuracy exactly, and the decision-code mapping is identified correctly |
 | Synthetic COPY/NEW policy | Deterministic for a given seed. With zero true effect it shows the expected regression-to-the-mean pattern (NEW pairs appear to gain, COPY pairs appear to lose) |
-| Installation and reproducibility | `pip install .` into a fresh virtual environment (Python 3.14); all tests pass against the installed package; demo output and figures byte-identical across runs. CI is configured for Python 3.10, 3.12 and 3.13 but has not run yet |
+| Installation and reproducibility | `pip install .` into a fresh virtual environment (Python 3.14); all tests pass against the installed package; demo output and figures byte-identical across runs. GitHub Actions CI passed on Python 3.10, 3.12 and 3.13 (first run, 21 Dec 2026) |
 
 ## Not validated (untested on human recordings)
 - **Replay fidelity on real data.** Whether replayed accuracy matches the released `online_acc` for recorded trials, and which decision code maps to which target, is unknown until real files are analysed.
