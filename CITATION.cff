@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the original paper and dataset listed under references."
+title: "BCI Learning Replay & Reproducibility Toolkit (bcireplay)"
+version: 0.1.0
+date-released: 2026-12-21
+license: MIT
+authors:
+  - family-names: Haque
+    given-names: Samprity
+    affiliation: "Independent Researcher, Bangladesh"
+references:
+  - type: article
+    title: "Sensory-guided human-machine joint learning accelerates the acquisition of motor imagery brain computer interface control"
+    authors:
+      - family-names: Wang
+      - family-names: Zhang
+      - family-names: Karrenbach
+      - family-names: Ding
+      - family-names: He
+    journal: "Nature Communications"
+    volume: 17
+    start: 6177
+    year: 2026
+    doi: 10.1038/s41467-026-75435-5
+  - type: dataset
+    title: "EEG Datasets for Sensory-Guided Joint Learning in Motor Imagery Brain-Computer Interfaces"
+    doi: 10.1184/R1/32293995
+    year: 2026
+    license: CC-BY-NC-4.0
