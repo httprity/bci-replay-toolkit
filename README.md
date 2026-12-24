@@ -18,12 +18,10 @@ This is an independent, unofficial project. It is not affiliated with or endorse
 
 **2. One natural comparison is misleading.** In the joint-learning group's training runs, trials came in pairs, and the first trial decided what happened in the second:
 
-```mermaid
-flowchart LR
-    A["First trial<br/>no stimulation"] --> B{"Online accuracy<br/>vs 70%"}
-    B -->|higher| C["COPY<br/>repeat the same mental strategy"]
-    B -->|lower| D["NEW<br/>try a new strategy,<br/>with touch stimulation"]
-```
+| First trial's accuracy | Second trial | What the person is told to do |
+|---|---|---|
+| Above 70% | **COPY** | Repeat the same mental strategy |
+| Below 70% | **NEW** | Try a new strategy, with touch stimulation on the matching hand |
 
 It is tempting to measure the benefit of NEW as *second trial minus first trial*. But NEW always follows a low score, and a low score is partly bad luck. The next trial tends to be better anyway. This is **regression to the mean**.
 
