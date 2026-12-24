@@ -17,7 +17,7 @@ In runs that mix left/right and up/down trials (session 3), and possibly some 2D
 - **Other groups.** The BCI2000-style cell arrays have not been tested.
 - **The 40 ms update step.** Inferred from the timing of label changes in one file; not confirmed for every run.
 - **Cursor path.** The real cursor gain is not released, so paths are in unit steps.
-- **The pairing rule in the real data.** The toolkit demonstrates the published rule on simulated data. It does not establish that released trials follow it, or how scores of exactly 70% were handled. The paper describes only "above" and "below" the threshold.
+- **The pairing rule in the real data.** The toolkit demonstrates the published rule on simulated data. It does not establish that released trials follow it, or how scores of exactly 70% were handled. The paper says both "above" and "reached" the threshold.
 
 ## Data and tests
 The automated tests use synthetic files only. No recorded values, participant-level data or results from the recordings are included in this repository.

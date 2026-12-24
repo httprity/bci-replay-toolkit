@@ -1,9 +1,11 @@
-# Five-minute technical demonstration
+# Five-minute demo
 
-A short walk-through for someone deciding whether this work is worth their time. Everything runs on synthetic data; no dataset download is needed.
+Everything here runs on simulated data. No dataset download is needed.
 
 ## 1. Install and test (about 1 minute)
 ```
+git clone https://github.com/httprity/bci-replay-toolkit.git
+cd bci-replay-toolkit
 python -m venv .venv
 .venv/Scripts/python -m pip install .            # Windows; on macOS/Linux use .venv/bin/python
 .venv/Scripts/python -m unittest discover -s tests
@@ -32,7 +34,7 @@ What each line shows:
 - `run_accuracy.png`: a run's per-trial accuracy against the threshold.
 
 ## 4. The research question it leads to (about 1 minute)
-The released study assigned its feedback intervention by a sharp rule at 70% accuracy, and the decoder was fixed within each run. A fair test therefore compares trials *just below* and *just above* 70% on the **next** unstimulated trial (a regression-discontinuity design), instead of comparing trials within a pair. The one-page [research brief](RESEARCH_BRIEF.md) sets out that design and its limits; the toolkit is the reproducible foundation for it.
+The released study assigned its feedback intervention by a sharp rule at 70% accuracy, and the decoder was fixed within each run. A fair test therefore compares trials *just below* and *just above* 70% on the **next** unstimulated trial (a regression-discontinuity design), instead of comparing trials within a pair. The one-page [research brief](RESEARCH_BRIEF.md) sets out that design, its limits and what it would need.
 
 ## What this is not
-It does not reproduce the paper's findings, does not use or redistribute its data, and has not been reviewed or endorsed by its authors.
+It does not reproduce the paper's findings, does not include its data, and has not been reviewed or endorsed by its authors.

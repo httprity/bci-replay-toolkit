@@ -12,9 +12,8 @@ MATLAB ``string`` values (for example ``meta.selected_channels`` or the ``outcom
 column) are MCOS objects too. Their text sits in the pool as uint64 arrays laid out
 as [1, ndims, dims..., lengths..., UTF-16 code units]. The n-th string object id (in
 ascending order) is matched to the n-th such array in pool order. This rule
-reproduced the *layout* (field names, channel names) of one released file; recorded
-values were not analysed. If the counts differ, strings
-are left undecoded and listed in ``RunData.undecoded``.
+reproduced the *layout* (field names, channel names) of one released file. If the
+counts differ, strings are left undecoded and listed in ``RunData.undecoded``.
 
 A ``trialInfo`` saved as a plain struct of columns (for example after MATLAB
 ``table2struct(T, 'ToScalar', true)``) is also accepted.
